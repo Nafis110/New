@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Lush Green Gradient */
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1b5e20;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            margin: 20px;
+            /* Gold border for the royal touch */
+            border: 3px solid #c5a059;
+            position: relative;
+            z-index: 1;
+        }
+
+        .crown {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-family: 'Georgia', serif;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #1b5e20;
+            border-bottom: 2px solid #c5a059;
+        }
+
+        .footer-note {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1rem;
+            margin-top: 30px;
+            color: #c5a059;
+            font-weight: bold;
+        }
+
+        /* Floating Emerald Hearts/Leaves Animation */
+        .leaf {
+            position: absolute;
+            color: #66bb6a;
+            font-size: 24px;
+            user-select: none;
+            animation: float 6s linear infinite;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="crown">👑</span>
+        <h1>To My Queen</h1>
+        
+        <p>In my eyes, <span class="highlight">you are the most beautiful person</span> I have ever known. Your strength, your grace, and your heart shine brighter than any jewel.</p>
+        
+        <p>I want you to know that I am your biggest fan. Your <span class="highlight">goals and targets</span> are my priority, and I will always stay by your side to help you reach them.</p>
+        
+        <p>Keep shining, keep dreaming, and remember that you have a partner who believes in you endlessly.</p>
+        
+        <div class="footer-note">Forever by your side 💚</div>
+    </div>
+
+    <script>
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.classList.add('leaf');
+            // Mixing hearts and sparkles for a green theme
+            const icons = ['💚', '✨', '🌿'];
+            leaf.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDuration = Math.random() * 3 + 4 + 's';
+            leaf.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(leaf);
+
+            setTimeout(() => {
+                leaf.remove();
+            }, 6000);
+        }
+
+        setInterval(createLeaf, 400);
+    </script>
+</body>
+</html>
